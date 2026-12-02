@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Encomenda de Tortas</title>
+<style>
+:root{--red:#b51f2b;--red-dark:#861722;--ink:#252525;--muted:#666;--line:#e7d9d9;--soft:#fff6f6;--bg:#f7f4f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+.page{max-width:980px;margin:24px auto;padding:0 16px 36px}
+header{background:linear-gradient(120deg,var(--red-dark),var(--red));color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:18px}
+header .tag{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.9}
+h1{font-size:28px;margin:6px 0 4px}
+header p{margin:0;opacity:.94}
+.notice{background:#fff3d8;border:1px solid #f0d79c;padding:12px 15px;border-radius:10px;margin:0 0 18px;font-size:14px}
+form,.summary{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.section-title{font-size:18px;color:var(--red-dark);margin:4px 0 15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label,.label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfc5c5;border-radius:8px;background:#fff;color:var(--ink);font:inherit;min-height:44px}
+textarea{min-height:82px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #f4c6ca;border-color:var(--red)}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.options{display:flex;flex-wrap:wrap;gap:9px}
+.check{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px;background:#fff}
+.check input{width:18px;height:18px;min-height:0;accent-color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;font-size:15px;cursor:pointer;min-height:46px}
+.primary{background:var(--red);color:#fff}.primary:hover{background:var(--red-dark)}
+.secondary{background:#f1e9e9;color:#3b3030}
+.summary{display:none}
+.summary h2{margin:0 0 12px;color:var(--red-dark)}
+#summaryText{white-space:pre-wrap;background:#fffafa;border:1px dashed #d9b9bc;border-radius:9px;padding:15px;font:14px/1.55 Arial;min-height:120px}
+.status{font-size:13px;color:#246b38;margin-top:10px;min-height:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:22px 19px}h1{font-size:24px}form,.summary{padding:17px}.page{padding:0 10px 24px}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0}header{background:#fff;color:#111;border:2px solid #b51f2b}header p,.tag{color:#333!important}form,.notice,.actions,footer{display:none!important}.summary{display:block!important;border:0;padding:0}.summary #summaryText{border:0;padding:0}.summary h2{color:#111}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="tag">Atendimento • Confeitaria</div>
+  <h1>Encomenda de Tortas</h1>
+  <p>Preencha os detalhes para que possamos preparar sua encomenda do jeitinho que você deseja.</p>
+</header>
+
+<div class="notice"><strong>Importante:</strong> o preenchimento desta ficha é uma solicitação de encomenda. A data, os detalhes, a disponibilidade e o valor precisam ser confirmados pela equipe da confeitaria.</div>
+
+<form id="orderForm">
+  <h2 class="section-title">1. Dados do cliente e da encomenda</h2>
+  <div class="grid">
+    <div class="field"><label for="customer">Nome do cliente *</label><input id="customer" required placeholder="Ex.: Maria Oliveira"></div>
+    <div class="field"><label for="phone">Telefone / WhatsApp *</label><input id="phone" required type="tel" placeholder="Ex.: (91) 99999-0000"></div>
+    <div class="field"><label for="orderDate">Data de retirada *</label><input id="orderDate" required type="date"></div>
+    <div class="field"><label for="orderTime">Horário desejado *</label><input id="orderTime" required type="time"></div>
+    <div class="field"><label for="occasion">Ocasião</label><select id="occasion"><option value="">Selecione</option><option>Aniversário</option><option>Casamento</option><option>Chá / confraternização</option><option>Comemoração em família</option><option>Evento da empresa</option><option>Outra ocasião</option></select></div>
+    <div class="field"><label for="servings">tipo de da torta</label><select id="servings">
+      <option value="">Selecione</option>
+      <option>800g</option>
+      <option>1kg</option>
+      <option>1,2kg</option>
+      <option>1,4kg</option>
+      <option>1,6kg</option>
+      <option>1,8kg</option>
+      <option>2kg</option>
+      <option>2,2kg</option>
+      <option>2,4kg</option>
+      <option>2,8kg</option>
+      <option>3kg</option>
+      <option>3,2kg</option>
+      <option>3,5kg</option>
+    
+    </select></div>
+  </div>
+
+  <h2 class="section-title" style="margin-top:25px">2. Tipo e sabores</h2>
+  <div class="grid">
+    <div class="field"><label for="cakeType">Tipo de torta *</label><select id="cakeType" required>
+      <option value="">Selecione</option>
+      <option>Torta doce</option>
+    </select></div>
+    <div class="field"><label for="flavor">Sabor da massa / base</label><select id="flavor"><option value="">Selecione</option>
+      <option>Pao ló Baunilha</option>
+      <option>Pao ló Chocolate</option>
+    </select></div>
+    <div class="field"><label for="filling">Recheio 1ªOpção *</label><select id="filling" required><option value="">Selecione</option>
+      <option>Brigadeiro</option>
+      <option>Doce de leite</option>
+      <option>Prestígio (coco e chocolate)</option>
+      <option>Dois amores</option>
+      <option>Morango com creme</option>
+      <option>Abacaxi com creme</option>
+      <option>Maracujá</option>
+      <option>Limão</option>
+      <option>Frango</option>
+      <option>Frango com catupiry</option>
+      <option>Palmito</option>
+      <option>Outro / consultar</option>
+    </select></div>
+    <div class="field"><label for="secondFilling">Recheio 2ªopção</label><select id="secondFilling"><option value="">Sem segundo recheio</option><option>Brigadeiro</option><option>Doce de leite</option><option>Prestígio</option><option>Dois amores</option><option>Morango com creme</option><option>Abacaxi com creme</option><option>Maracujá</option><option>Limão</option><option>Frango</option><option>Frango com catupiry</option><option>Outro / consultar</option></select></div>
+    <div class="field full"><label for="otherFlavor">Se escolheu “Outro”, informe o sabor ou detalhe</label><input id="otherFlavor" placeholder="Ex.: creme de cupuaçu"></div>
+  </div>
+
+  <h2 class="section-title" style="margin-top:25px">3. Cobertura, cores e decoração</h2>
+  <div class="grid">
+    <div class="field"><label for="cover">Tipo de cobertura</label><select id="cover"><option value="">Selecione</option><option>Chantilly</option><option>Chantininho</option><option>Ganache</option><option>Pasta americana</option><option>Glacê</option><option>A combinar com a confeitaria</option></select></div>
+    <div class="field"><label for="mainColor">Cor principal</label><input id="mainColor" placeholder="Ex.: branco, azul-claro e dourado"></div>
+    <div class="field"><label for="piping">Trabalho de bico / acabamento</label><select id="piping"><option value="">Selecione</option><option>Sem bicos, acabamento liso</option><option>Rosas / flores</option><option>Conchas na borda</option><option>Babados</option><option>Pitanga / estrelas</option><option>Acabamento simples</option><option>A confeitaria pode sugerir</option></select></div>
+    <div class="field"><label for="style">Estilo da decoração</label><select id="style"><option value="">Selecione</option><option>Simples e delicada</option><option>Infantil / personagem</option><option>Floral</option><option>Elegante / clássico</option><option>Temático</option><option>Minimalista</option><option>Surpresa / a combinar</option></select></div>
+    <div class="field full"><span class="label">Itens adicionais</span><div class="options">
+      <label class="check"><input type="checkbox" name="extras" value="Topo de bolo"> Topo de bolo</label>
+      <label class="check"><input type="checkbox" name="extras" value="Plaquinha com idade/nome"> Plaquinha com idade/nome</label>
+      <label class="check"><input type="checkbox" name="extras" value="Frutas"> Frutas</label>
+      <label class="check"><input type="checkbox" name="extras" value="Chocolate / raspas"> Chocolate / raspas</label>
+      <label class="check"><input type="checkbox" name="extras" value="Confeitos"> Confeitos</label>
+      <label class="check"><input type="checkbox" name="extras" value="Velas"> Velas</label>
+    </div></div>
+    <div class="field full"><label for="message">Frase ou nome que deverá aparecer na torta</label><input id="message" placeholder="Ex.: Feliz aniversário, Ana!"></div>
+    <div class="field full"><label for="reference">Descreva uma inspiração ou referência da decoração</label><textarea id="reference" placeholder="Ex.: torta branca com detalhes em azul, flores no topo e acabamento de bico nas bordas."></textarea></div>
+  </div>
+
+  <h2 class="section-title" style="margin-top:25px">4. Retirada e observações</h2>
+  <div class="grid">
+    <div class="field"><label for="delivery">Como receberá a encomenda?</label><select id="delivery"><option value="">Selecione</option><option>Retirada na loja</option><option>Entrega (consultar disponibilidade e taxa)</option></select></div>
+    <div class="field"><label for="payment">Forma de pagamento pretendida</label><select id="payment"><option value="">A combinar</option><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></div>
+    <div class="field full"><label for="allergies">Alergias ou restrições alimentares</label><input id="allergies" placeholder="Ex.: alergia a amendoim, intolerância à lactose. Informe mesmo se não houver."></div>
+    <div class="field full"><label for="notes">Outras observações</label><textarea id="notes" placeholder="Inclua detalhes importantes para a equipe."></textarea></div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" type="submit">Gerar resumo da encomenda</button>
+    <button class="secondary" type="reset">Limpar formulário</button>
+  </div>
+</form>
+
+<section class="summary" id="summary" aria-live="polite">
+  <h2>Resumo para conferência</h2>
+  <p class="hint">Confira todas as informações antes de encaminhar para a confeitaria.</p>
+  <div id="summaryText"></div>
+  <div class="actions">
+    <button class="primary" type="button" id="copyBtn">Copiar resumo</button>
+    <button class="secondary" type="button" id="printBtn">Imprimir / salvar em PDF</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+</section>
+<footer>Ficha de solicitação de encomenda • Os exemplos e opções desta ficha podem ser ajustados pela loja.</footer>
+</div>
+<script>
+(function(){
+ const form=document.getElementById('orderForm');
+ const summary=document.getElementById('summary');
+ const output=document.getElementById('summaryText');
+ const status=document.getElementById('status');
+ const $=id=>document.getElementById(id);
+ const val=id=>($(id).value||'').trim();
+ const today=new Date();
+ const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ $('orderDate').min=localToday;
+ function dateBR(v){if(!v)return 'Não informado';const [y,m,d]=v.split('-');return `${d}/${m}/${y}`;}
+ form.addEventListener('submit',function(e){
+   e.preventDefault();
+   if(!form.reportValidity())return;
+   if(val('orderDate')<localToday){$('orderDate').setCustomValidity('Escolha uma data igual ou posterior a hoje.');$('orderDate').reportValidity();$('orderDate').setCustomValidity('');return;}
+   const extras=[...document.querySelectorAll('input[name="extras"]:checked')].map(x=>x.value);
+   const lines=[
+    'SOLICITAÇÃO DE ENCOMENDA – TORTA',
+    '--------------------------------',
+    'CLIENTE',
+    `Nome: ${val('customer')}`,
+    `Telefone: ${val('phone')}`,
+    `Ocasião: ${val('occasion')||'Não informado'}`,
+    '',
+    'DATA E RETIRADA',
+    `Data: ${dateBR(val('orderDate'))}`,
+    `Horário desejado: ${val('orderTime')}`,
+    `Recebimento: ${val('delivery')||'Não informado'}`,
+    `tipo de torta: ${val('servings')||'Não informado'}`,
+    '',
+    'PRODUTO',
+    `Tipo: ${val('cakeType')}`,
+    `Massa/base: ${val('flavor')||'Não informado'}`,
+    `Recheio principal: ${val('filling')}`,
+    `Segundo recheio: ${val('secondFilling')||'Nenhum'}`,
+    `Outro sabor/detalhe: ${val('otherFlavor')||'Não informado'}`,
+    '',
+    'COBERTURA E DECORAÇÃO',
+    `Cobertura: ${val('cover')||'A definir'}`,
+    `Cor(es): ${val('mainColor')||'A definir'}`,
+    `Bicos/acabamento: ${val('piping')||'A definir'}`,
+    `Estilo: ${val('style')||'A definir'}`,
+    `Adicionais: ${extras.length?extras.join(', '):'Nenhum informado'}`,
+    `Frase/nome: ${val('message')||'Não informado'}`,
+    `Referência: ${val('reference')||'Não informado'}`,
+    '',
+    'PAGAMENTO E OBSERVAÇÕES',
+    `Pagamento pretendido: ${val('payment')||'A combinar'}`,
+    `Alergias/restrições: ${val('allergies')||'Não informado'}`,
+    `Observações: ${val('notes')||'Nenhuma'}`,
+    '',
+    'Atenção: encomenda sujeita à confirmação de disponibilidade, detalhes e valor pela confeitaria.'
+   ];
+   output.textContent=lines.join('\n');
+   summary.style.display='block';
+   status.textContent='Resumo gerado. Confira os dados e copie ou imprima para encaminhar à equipe.';
+   summary.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ $('copyBtn').addEventListener('click',async function(){
+   const text=output.innerText || output.textContent || '';
+   if(!text.trim()){
+     status.textContent='Gere o resumo antes de copiar.';
+     return;
+   }
+
+   // A Clipboard API exige HTTPS em muitos navegadores móveis.
+   if(navigator.clipboard && window.isSecureContext){
+     try{
+       await navigator.clipboard.writeText(text);
+       status.textContent='Resumo copiado! Agora é só colar na conversa.';
+       return;
+     }catch(e){ /* tenta o método compatível abaixo */ }
+   }
+   fallbackCopy(text);
+ });
+
+ function fallbackCopy(text){
+   const area=document.createElement('textarea');
+   area.value=text;
+   area.setAttribute('readonly','');
+   area.setAttribute('aria-hidden','true');
+   area.style.position='fixed';
+   area.style.top='0';
+   area.style.left='0';
+   area.style.width='1px';
+   area.style.height='1px';
+   area.style.padding='0';
+   area.style.opacity='0.01';
+   area.style.fontSize='16px';
+   document.body.appendChild(area);
+
+   let copied=false;
+   try{
+     area.focus({preventScroll:true});
+     area.select();
+     area.setSelectionRange(0, area.value.length);
+     copied=document.execCommand('copy');
+   }catch(e){ copied=false; }
+   area.remove();
+
+   if(copied){
+     status.textContent='Resumo copiado! Agora é só colar na conversa.';
+   }else{
+     // Em alguns celulares/navegadores a cópia automática é bloqueada.
+     output.setAttribute('contenteditable','true');
+     const range=document.createRange();
+     range.selectNodeContents(output);
+     const selection=window.getSelection();
+     selection.removeAllRanges();
+     selection.addRange(range);
+     status.textContent='A cópia automática foi bloqueada pelo navegador. O resumo foi selecionado: toque em “Copiar” no menu do celular.';
+   }
+ }
+ $('printBtn').addEventListener('click',()=>window.print());
+ form.addEventListener('reset',()=>{summary.style.display='none';status.textContent='';});
+})();
+</script>
+</body>
+</html>

@@ -44,12 +44,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
 <body>
 <div class="page">
 <header>
-  <div class="tag">Atendimento • Confeitaria</div>
-  <h1>Encomenda de Tortas</h1>
+  <div class="tag">• Atendimento •</div>
+  <h1>Encomenda de Torta</h1>
   <p>Preencha os detalhes para que possamos preparar sua encomenda do jeitinho que você deseja.</p>
 </header>
 
-<div class="notice"><strong>Importante:</strong> o preenchimento desta ficha é uma solicitação de encomenda. A data, os detalhes, a disponibilidade e o valor precisam ser confirmados pela equipe da confeitaria.</div>
+<div class="notice"><strong>Importante:</strong> o preenchimento desta ficha é uma solicitação de encomenda. A data, os detalhes, a disponibilidade e o valor precisam ser confirmados pelo atendimento.</div>
 
 <form id="orderForm">
   <h2 class="section-title">1. Dados do cliente e da encomenda</h2>
@@ -232,13 +232,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     `Data: ${dateBR(val('orderDate'))}`,
     `Horário desejado: ${val('orderTime')}`,
     `Recebimento: ${val('delivery')||'Não informado'}`,
-    `tipo de torta: ${val('servings')||'Não informado'}`,
+    `Peso da Torta: ${val('servings')||'Não informado'}`,
     '',
     'PRODUTO',
     `Tipo: ${val('cakeType')}`,
     `Massa/base: ${val('flavor')||'Não informado'}`,
-    `Recheio principal: ${val('filling')}`,
-    `Segundo recheio: ${val('secondFilling')||'Nenhum'}`,
+      `Recheio 1ª opção: ${val('filling')}`,
+    `Recheio 2ª opção: ${val('secondFilling')||'Nenhum'}`,
     `Outro sabor/detalhe: ${val('otherFlavor')||'Não informado'}`,
     '',
     'COBERTURA E DECORAÇÃO',
@@ -255,7 +255,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     `Alergias/restrições: ${val('allergies')||'Não informado'}`,
     `Observações: ${val('notes')||'Nenhuma'}`,
     '',
-    'Atenção: encomenda sujeita à confirmação de disponibilidade, detalhes e valor pela confeitaria.'
+    'Atenção: encomenda sujeita à confirmação de disponibilidade, detalhes e valor precisam ser confirmados.'
    ];
    output.textContent=lines.join('\n');
    whatsappBtn.href='https://wa.me/5591999999808?text='+encodeURIComponent(output.textContent);

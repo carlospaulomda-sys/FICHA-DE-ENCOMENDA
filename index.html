@@ -30,6 +30,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f4c6ca;border-color:v
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;font-size:15px;cursor:pointer;min-height:46px}
 .primary{background:var(--red);color:#fff}.primary:hover{background:var(--red-dark)}
+.whatsapp-button{display:inline-flex;align-items:center;text-decoration:none}
 .secondary{background:#f1e9e9;color:#3b3030}
 .summary{display:none}
 .summary h2{margin:0 0 12px;color:var(--red-dark)}
@@ -58,7 +59,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     <div class="field"><label for="orderDate">Data de retirada *</label><input id="orderDate" required type="date"></div>
     <div class="field"><label for="orderTime">Horário desejado *</label><input id="orderTime" required type="time"></div>
     <div class="field"><label for="occasion">Ocasião</label><select id="occasion"><option value="">Selecione</option><option>Aniversário</option><option>Casamento</option><option>Chá / confraternização</option><option>Comemoração em família</option><option>Evento da empresa</option><option>Outra ocasião</option></select></div>
-    <div class="field"><label for="servings">tipo de da torta</label><select id="servings">
+    <div class="field"><label for="servings">Peso da torta</label><select id="servings">
       <option value="">Selecione</option>
       <option>800g</option>
       <option>1kg</option>
@@ -169,8 +170,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
 
   <h2 class="section-title" style="margin-top:25px">4. Retirada e observações</h2>
   <div class="grid">
-    <div class="field"><label for="delivery">Como receberá a encomenda?</label><select id="delivery"><option value="">Selecione</option><option>Retirada na loja</option><option>Entrega (consultar disponibilidade e taxa)</option></select></div>
-    <div class="field"><label for="payment">Forma de pagamento pretendida</label><select id="payment"><option value="">A combinar</option><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></div>
+    <div class="field"><label for="delivery">Como receberá a encomenda?</label><select id="delivery"><option value="">Selecione</option>
+      <option>Retirada na loja</option>
+    </select></div>
+    <div class="field"><label for="payment">Forma de pagamento. (50%) entrada finalização do pagamento:</label><select id="payment">
+      <option value="">A combinar</option>
+      <option>Pix</option>
+      <option>Cartão</option>
+      <option>Dinheiro</option>
+    </select></div>
     <div class="field full"><label for="allergies">Alergias ou restrições alimentares</label><input id="allergies" placeholder="Ex.: alergia a amendoim, intolerância à lactose. Informe mesmo se não houver."></div>
     <div class="field full"><label for="notes">Outras observações</label><textarea id="notes" placeholder="Inclua detalhes importantes para a equipe."></textarea></div>
   </div>
@@ -187,6 +195,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
   <div id="summaryText"></div>
   <div class="actions">
     <button class="primary" type="button" id="copyBtn">Copiar resumo</button>
+    <a class="primary whatsapp-button" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">Encaminhar pelo WhatsApp</a>
     <button class="secondary" type="button" id="printBtn">Imprimir / salvar em PDF</button>
   </div>
   <div class="status" id="status" role="status"></div>
@@ -199,6 +208,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
  const summary=document.getElementById('summary');
  const output=document.getElementById('summaryText');
  const status=document.getElementById('status');
+ const whatsappBtn=document.getElementById('whatsappBtn');
  const $=id=>document.getElementById(id);
  const val=id=>($(id).value||'').trim();
  const today=new Date();
@@ -248,6 +258,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px}
     'Atenção: encomenda sujeita à confirmação de disponibilidade, detalhes e valor pela confeitaria.'
    ];
    output.textContent=lines.join('\n');
+   whatsappBtn.href='https://wa.me/5591999999808?text='+encodeURIComponent(output.textContent);
    summary.style.display='block';
    status.textContent='Resumo gerado. Confira os dados e copie ou imprima para encaminhar à equipe.';
    summary.scrollIntoView({behavior:'smooth',block:'start'});
